@@ -5,5 +5,15 @@ global using AutoMapper;
 global using HR_System.DAL.Entity;
 global using HR_System.DAL.Repo.Abstraction;
 global using HR_System.BLL.ResponseResult;
+global using System.ComponentModel.DataAnnotations;
+global using HR_System.BLL.DTOs.Position.Request;
+global using HR_System.BLL.DTOs.Position.Response;
 
-
+global using HR_System.BLL.DTOs.Attendance.Request;
+global using HR_System.BLL.DTOs.Attendance.Response;
+global using HR_System.BLL.DTOs.Department.Request;
+global using HR_System.BLL.DTOs.Department.Response;
+global using HR_System.BLL.DTOs.Employee.Request;
+global using HR_System.BLL.DTOs.Employee.Response;
+global using HR_System.BLL.DTOs.Payroll.Request;
+global using HR_System.BLL.DTOs.Payroll.Response;

@@ -1,9 +1,4 @@
-﻿
-using HR_System.DAL.Repo.Abstraction;
-using HR_System.DAL.Repo.Implementation;
-using Microsoft.Extensions.DependencyInjection;
-
-namespace HR_System.DAL.Common
+﻿namespace HR_System.DAL.Common
 {
     public static class ModularDataAccesLayer 
     {
@@ -11,6 +6,10 @@ namespace HR_System.DAL.Common
         {
             services.AddScoped<IEmployeeRepo, EmployeeRepo>();
             services.AddScoped<IDepartmentRepo, DepartmentRepo>();
+            services.AddScoped<IPositionRepo, PositionRepo>();
+           services.AddScoped<IAttendanceRepo, AttendanceRepo>();
+           services.AddScoped<IPayrollRepo, PayrollRepo>();
+           services.AddScoped<ILeaveRequestRepo, LeaveRequestRepo>();
 
             return services;
         }

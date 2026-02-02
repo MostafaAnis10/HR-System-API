@@ -1,6 +1,6 @@
 ﻿namespace HR_System.DAL.Entity
 {
-    public class LeaveRequest
+    public class LeaveRequest 
     {
         public int Id { get; set; }
 

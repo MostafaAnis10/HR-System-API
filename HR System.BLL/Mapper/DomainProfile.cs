@@ -1,8 +1,5 @@
-﻿
-using HR_System.BLL.DTOs.Department.Request;
-using HR_System.BLL.DTOs.Department.Response;
-using HR_System.BLL.DTOs.Employee.Request;
-using HR_System.BLL.DTOs.Employee.Response;
+﻿using HR_System.BLL.DTOs.Leave.Request;
+using HR_System.BLL.DTOs.Leave.Response;
 
 namespace HR_System.BLL.Mapper
 {
@@ -36,6 +33,53 @@ namespace HR_System.BLL.Mapper
             CreateMap<CreateDepartmentRequestDto, Department>();
 
             CreateMap<UpdateDepartmentRequestDto, Department>();
+            //=============================================Position==========================================================
+            CreateMap<Position, PositionResponseDto>()
+               .ForMember(d => d.EmployeesCount,
+                   opt => opt.MapFrom(s => s.Employees.Count));
+
+            CreateMap<Position, PositionListResponseDto>();
+
+            CreateMap<CreatePositionRequestDto, Position>();
+
+            CreateMap<UpdatePositionRequestDto, Position>();
+
+            //=============================================Attendance==========================================================
+            CreateMap<AttendanceRecord, AttendanceResponseDto>()
+               .ForMember(d => d.EmployeeName,
+                   opt => opt.MapFrom(s => s.Employee.Name));
+
+            CreateMap<AttendanceRecord, AttendanceListResponseDto>()
+                .ForMember(d => d.EmployeeName,
+                    opt => opt.MapFrom(s => s.Employee.Name));
+
+            CreateMap<CreateAttendanceRequestDto, AttendanceRecord>()
+                .ForMember(d => d.CheckIn,
+                    opt => opt.MapFrom(s =>
+                        s.CheckIn ?? DateTime.Now));
+
+            //=============================================Payroll==========================================================
+            CreateMap<Payroll, PayrollResponseDto>()
+    .ForMember(d => d.EmployeeName,
+        opt => opt.MapFrom(s => s.Employee.Name));
+
+            CreateMap<CreatePayrollRequestDto, Payroll>();
+
+            CreateMap<UpdatePayrollRequestDto, Payroll>();
+
+            //=============================================LeaveRequest==========================================================
+            CreateMap<LeaveRequest, LeaveRequestResponseDto>()
+    .ForMember(d => d.EmployeeName,
+        opt => opt.MapFrom(s => s.Employee.Name));
+
+            CreateMap<LeaveRequest, LeaveRequestListDto>()
+                .ForMember(d => d.EmployeeName,
+                    opt => opt.MapFrom(s => s.Employee.Name));
+
+            CreateMap<CreateLeaveRequestDto, LeaveRequest>();
+
+            CreateMap<UpdateLeaveRequestDto, LeaveRequest>();
+
 
         }
     }
