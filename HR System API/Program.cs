@@ -1,7 +1,11 @@
-using HR_System.DAL.Common;
 using HR_System.BLL.Common;
+using HR_System.DAL.Common;
 using HR_System.DAL.Database;
+using HR_System.DAL.Entity;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
 
 namespace HR_System_API
 {
@@ -33,6 +37,45 @@ namespace HR_System_API
             builder.Services.AddBussinesInBLL();
             //builder.Services.AddScoped<IEmployeeService, EmployeeService>();
 
+            builder.Services.AddAuthentication(op =>
+            op.DefaultAuthenticateScheme = "MySchema")
+                .AddJwtBearer("MySchema", option =>
+                {
+                    string secretKey = "ThisIsMyVerySecureAndLongSecretKeyForHRSystem2026";
+                    var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey));
+                    option.TokenValidationParameters = new TokenValidationParameters
+                    {
+                        IssuerSigningKey = key,
+                        ValidateIssuer = false,
+                        ValidateAudience = false,
+                        ValidateLifetime = true,
+                        ValidateIssuerSigningKey = true,
+                    };
+
+                });
+
+
+            builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
+            {
+                // Allow spaces and some extra chars in username
+                options.User.AllowedUserNameCharacters =
+                    "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._ @+";
+
+                // Password policy 
+                options.Password.RequireDigit = false;
+                options.Password.RequiredLength = 6;
+                options.Password.RequireLowercase = false;
+                options.Password.RequireUppercase = false;
+                options.Password.RequireNonAlphanumeric = false;
+
+                options.SignIn.RequireConfirmedEmail = true;
+            })
+           .AddRoles<IdentityRole>()
+           .AddEntityFrameworkStores<HrDbContext>()
+           .AddDefaultTokenProviders();
+
+
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
@@ -45,6 +88,7 @@ namespace HR_System_API
 
             app.UseHttpsRedirection();
 
+            app.UseAuthentication();
             app.UseAuthorization();
 
 

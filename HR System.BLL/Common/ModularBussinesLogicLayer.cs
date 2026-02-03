@@ -13,6 +13,7 @@ namespace HR_System.BLL.Common
             services.AddScoped<IAttendanceService, AttendanceService>();
             services.AddScoped<IPayrollService, PayrollService>();
             services.AddScoped<ILeaveRequestService, LeaveRequestService>();
+            services.AddScoped<IEmailService, EmailService>();
 
 
             services.AddAutoMapper(x => x.AddProfile(new DomainProfile()));
